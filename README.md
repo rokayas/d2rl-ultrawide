@@ -75,16 +75,16 @@ With the game closed, copy `d2rl-ultrawide.dll` into `d2rloader\plugins` in your
 
 ## Build from source
 
-You need [w64devkit](https://github.com/skeeto/w64devkit) (MinGW-w64 GCC). Version 0.4.0 was built with w64devkit 2.11.0 (GCC 16.2.0).
+You need [w64devkit](https://github.com/skeeto/w64devkit) (MinGW-w64 GCC). Version 0.4.1 was built with w64devkit 2.11.0 (GCC 16.2.0).
 
 ```powershell
 .\build.ps1 -Compiler "C:\path\to\w64devkit\bin"
 ```
 
-The result is `build\d2rl-ultrawide.dll`. The same sources and compiler give the same file byte for byte. For 0.4.0 its SHA-256 is:
+The result is `build\d2rl-ultrawide.dll`. The same sources and compiler give the same file byte for byte. For 0.4.1 its SHA-256 is:
 
 ```
-35C1BEF41330882D6CFCC243E5AB78231E84E86598C12ACAAA9887EF15DD4D93
+E6A5A38A1E73D0904354150CAF35FE5F4AD9749D695D292FBECB0111A2A821C4
 ```
 
 `tests\test_ultrawide.cpp` is an offline test that needs no running game. Its first part searches a copy of the game's memory image, which is not part of this repository; without it that part is skipped. How to run it is described at the top of the file.

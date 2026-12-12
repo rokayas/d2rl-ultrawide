@@ -1,4 +1,4 @@
-// Ultrawide - a D2RLoader plugin (trial).
+// Ultrawide - a D2RLoader plugin.
 //
 // Lifts the game's 19:9 picture limit on wide windows: the world picture fills the whole window width, the mouse
 // works across the whole width, and the vignette sits at the window's edges. The interface (panels, portraits,
@@ -423,9 +423,9 @@ constexpr D2RL::PluginInfo kInfo{
     .abiVersion = D2RL_PLUGIN_ABI_VERSION,
     .id = "ultrawide",
     .name = "Ultrawide",
-    .version = "0.4.0",
+    .version = "0.4.1",
     .author = "rokayas",
-    .description = "Trial: the world picture fills a window wider than 19:9 (no black bars, mouse across the width, vignette at the edges, landscape drawn two rooms out); the interface spans the window, a chosen width, or the game's 19:9; monsters notice you as far sideways as the window is wide.",
+    .description = "The world picture fills a window wider than 19:9 (no black bars, mouse across the width, vignette at the edges, landscape drawn two rooms out); the interface spans the window, a chosen width, or the game's 19:9; monsters notice you as far sideways as the window is wide.",
     // 0.4.0: Server - the aggro stretch is a game rule (it runs in single player and in games this PC hosts). The
     // loader counts only Shared plugins in the multiplayer fingerprint; it records Server plugins in a character's
     // plugin history.
@@ -455,7 +455,7 @@ void logf(bool warn, const char* format, ...) {
 
 // --- settings --------------------------------------------------------------------------------------------------------
 constexpr char kDefaultToml[] =
-    "# Ultrawide (trial) - settings. They are read when the game starts.\n"
+    "# Ultrawide - settings. They are read when the game starts.\n"
     "\n"
     "# true  = on a window wider than 19:9 the world picture fills the whole width: no black bars at the sides, the mouse\n"
     "#         works across the whole width, the vignette sits at the window's edges.\n"
@@ -2199,8 +2199,8 @@ bool log_bound(uintptr_t base, bool draw_far, bool far_in) {
          "than the window - the game's own min()). Legacy graphics and windows 19:9 or narrower: as the game has it.", rva(g_game.layout_site),
          rva(g_game.layout), rva(g_game.width_setter), uw_ui_limit, g_settings.ratio, g_settings.ratio * 9.0);
   if (g_settings.draw_far && g_far_refusal[0])
-    logf(true, "Draw distance: %s: %s. Drawing further stays off (nothing of it was changed; the lines above say what differs); everything "
-         "else works as in 0.2.1. draw_distance = \"game\" leaves it out altogether.",
+    logf(true, "Draw distance: %s: %s. Drawing further stays off (nothing of it was changed; the lines above say what differs); the rest of "
+         "the plugin works as before. draw_distance = \"game\" leaves it out altogether.",
          draw_far ? "not put in" : "not found the way expected in this game build", g_far_refusal);
   else if (draw_far && far_in)
     logf(false, "Draw distance: draw_distance = \"far\" - the engine's call of FindRoomsVisibleToRoomSet (+0x%llX) at +0x%llX, in its per-tick "
@@ -2218,8 +2218,8 @@ bool log_bound(uintptr_t base, bool draw_far, bool far_in) {
   if (g_settings.aggro == Aggro::Game)
     logf(false, "Aggro: aggro = \"game\" - not hooked; monsters notice you as the game has it.");
   else if (!g_aggro_hooked)
-    logf(true, "Aggro: %s: %s. The aggro stretch stays off (nothing of it was changed; the lines above say what differs); everything else "
-         "works as in 0.3.1. aggro = \"game\" leaves it out altogether.", g_game.pick_calls ? "not put in" : "not found the way expected in this game build",
+    logf(true, "Aggro: %s: %s. The aggro stretch stays off (nothing of it was changed; the lines above say what differs); the rest of the "
+         "plugin works as before. aggro = \"game\" leaves it out altogether.", g_game.pick_calls ? "not put in" : "not found the way expected in this game build",
          g_aggro_refusal[0] ? g_aggro_refusal : "-");
   else
     logf(false, "Aggro: aggro = %s - the target picker's four distance calls (+0x%llX, +0x%llX, +0x%llX, +0x%llX, to the distance routine "
