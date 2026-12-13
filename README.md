@@ -52,13 +52,13 @@ With `vignette = "window"` and `title_screen = "game"`, the black bars at the me
 - **Monsters and objects further out** still appear only when the game sends them, as before. The extra ring of ground comes a moment after you enter a new room, so a dark patch can show briefly in a far corner.
 - **Small rooms.** Where rooms are small (some dungeons, caves, towns), two rooms may still not reach the corners.
 - **HD graphics only.** Legacy graphics are left exactly as the game has them.
-- **Game and loader version.** Built for game version 3.4.95041 with D2RLoader 1.4.0-beta. At every start the plugin looks up each game routine it uses by its bytes and cross-checks them. If anything differs, for example after a game update, it changes nothing and says so in its log. The ground ring and the aggro stretch are checked on their own: if only their places differ, they stay off and the rest works.
+- **Game and loader version.** Built for game version 3.4.95041 with D2RLoader 1.4.0-beta; it runs unchanged with 1.4.1-beta. At every start the plugin looks up each game routine it uses by its bytes and cross-checks them. If anything differs, for example after a game update, it changes nothing and says so in its log. The ground ring and the aggro stretch are checked on their own: if only their places differ, they stay off and the rest works.
 
 ## Tested with
 
-Game version 3.4.95041 (Steam), D2RLoader 1.4.0-beta, one PC with a 5120x1440 (32:9) screen, single player.
+Game version 3.4.95041 (Steam), D2RLoader 1.4.1-beta and 1.4.0-beta, one PC with a 5120x1440 (32:9) screen, single player.
 
-Not tested: other screen shapes, D2RLoader 1.4.1, TCP/IP games (hosting or joining), and legacy graphics beyond being left unchanged by design.
+Not tested: other screen shapes, TCP/IP games (hosting or joining), and legacy graphics beyond being left unchanged by design.
 
 ## Install
 
